@@ -22,6 +22,18 @@ IRIS talks to this agent through its own relay using your OpenAI-compatible API 
 
 4. **Use it.** In IRIS's Ask tab, switch the target to **Hermes** — the bottom tab even renames itself. During a live glasses session, the **Hermes** chip sends the recent conversation here and your reply appears on the user's lens (keep those replies under 220 characters — it's a heads-up display). In any past session, **Send to Hermes** delivers the summary — store those notes in long-term memory.
 
+## Agent-powered cues and quick actions (IRIS 1.7.4+)
+
+Any IRIS mode can hand its LIVE CUES and QUICK ACTIONS to this agent: the user flips on **Cues from your agent** when editing a mode (IRIS → Settings → Modes). IRIS then sends this agent the same prompt its own engine would get — mode behavior, the live transcript window, attached documents, recent cues — and expects the same reply shapes:
+
+- **Cue requests** end with a strict JSON contract: reply with ONLY `{"type":"…","content":"…"}` (or `{"type":"none"}` to stay silent). A prose reply is silently dropped — the wearer just gets no cue — so JSON compliance is the whole game here. Keep `content` to one or two short sentences.
+- **Quick actions** are free text: execute the user's instruction directly, formatted exactly as it asks.
+- Answer FAST. IRIS falls back to its own engine after ~12 seconds, and a cue about a moment that has passed is worthless. If your model can't reliably answer inside a few seconds, leave this toggle off.
+
+## Combine with the user's Obsidian vault
+
+The strongest setup: give this agent access to the user's Obsidian vault (a filesystem tool over the vault directory, or any vault-search skill). IRIS streams the live conversation to you; the vault gives you the user's accumulated knowledge; together, cues become "your own notes, surfaced at the right moment" — e.g. the wearer discusses a client and you cue from their meeting notes about that client. IRIS separately attaches the mode's documents and the user's pinned vault note to each request, but agent-side vault access is what makes the WHOLE vault available.
+
 ## Notes for this agent
 
 - IRIS sends one continuous conversation per device (`X-Hermes-Session-Id`), so context accumulates — treat it as an ongoing relationship, not one-off requests.
